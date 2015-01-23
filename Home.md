@@ -12,3 +12,9 @@ RWS is implemented as a Flask website hosted on your robot. Once you log in, you
 * A www/ folder with an index.html, and other static HTML, CSS, Javascript, etc.
 
 The server is configured to look in a particular catkin workspace for apps. Any packages that meet the above requirements are assumed to be RWS apps.
+
+## Documentation
+
+1. [Getting started with RWS](https://github.com/hcrlab/rws/wiki/Getting-started-with-RWS)
+2. [How to make an RWS app](https://github.com/hcrlab/rws/wiki/How-to-make-an-RWS-app)
+3. [Deploying to a PR2](https://github.com/hcrlab/rws/wiki/Deploying-to-a-PR2)
