@@ -68,3 +68,5 @@ export ROS_PACKAGE_PATH=/dir/to/rws/catkin_ws:$ROS_PACKAGE_PATH
 Do this before you running RWS, or just add it to your .bashrc for convenience.
 
 Run `roslaunch rws rws.launch`.
+
+Visit your site at localhost:5000.
