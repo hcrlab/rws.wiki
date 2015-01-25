@@ -9,14 +9,14 @@ git clone git@github.com:hcrlab/rws.git
 Ask Justin for a copy of secrets.py, or make your own secrets.py (described below).
 
 ## Install requirements
-You need to install some Python packages.
-```
-sudo pip install -r requirements.txt
-```
-If this fails because it can't find libffi, then install libffi:
-
+Install libffi, which is needed for the Python requirements.
 ```
 sudo apt-get install libffi-dev
+```
+
+Install the required Python packages.
+```
+sudo pip install -r requirements.txt
 ```
 
 Finally, install [rosbridge_server](http://wiki.ros.org/rosbridge_server) if you don't already have it.
