@@ -4,8 +4,10 @@ The rest of this document is more or less following the instructions for [deploy
 
 1. Install mod_wsgi: `sudo apt-get install libapache2-mod-wsgi`
 2. Create a file /var/www/rws/rws.wsgi, with contents shown below.
-3. Create a file /etc/apache2/sites-enabled/rws, with contents shown below.
-4. Restart apache: `sudo service apache2 restart`
+3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
+4. Create a file /etc/apache2/sites-enabled/rws, with contents shown below.
+5. Edit /etc/apache2/envvars, with contents shown below.
+6. Restart apache: `sudo apache2ctl restart`
 
 ## /var/www/rws/rws.wsgi
 ```python
@@ -34,4 +36,40 @@ Note: I'm not sure if this is exactly right.
     ErrorLog /var/log/apache2/error.log
     LogLevel warn
 </VirtualHost>
+```
+
+## /etc/apache2/envvars
+Note: On the PR2, this file already mostly exists. Delete the line about webui if it exists. Add a line which sources your catkin_ws after the line which sources the ROS setup.sh: `. /var/ros/catkin_ws/devel/setup.bash`.
+
+This is assuming that in the production version of your site, the catkin_ws is in /var/ros/catkin_ws.
+
+```bash
+# envvars - default environment variables for apache2ctl
+
+# this won't be correct after changing uid
+unset HOME
+
+# for supporting multiple apache2 instances
+if [ "${APACHE_CONFDIR##/etc/apache2-}" != "${APACHE_CONFDIR}" ] ; then
+   SUFFIX="-${APACHE_CONFDIR##/etc/apache2-}"
+else
+   SUFFIX=
+fi
+
+# Since there is no sane way to get the parsed apache2 config in scripts, some
+# settings are defined via environment variables and then used in apache2ctl,
+# /etc/init.d/apache2, /etc/logrotate.d/apache2, etc.
+export APACHE_RUN_USER=www-data
+export APACHE_RUN_GROUP=www-data
+export APACHE_PID_FILE=/var/run/apache2$SUFFIX.pid
+export APACHE_RUN_DIR=/var/run/apache2$SUFFIX
+export APACHE_LOCK_DIR=/var/lock/apache2$SUFFIX
+# Only /var/log/apache2 is handled by /etc/logrotate.d/apache2.
+export APACHE_LOG_DIR=/var/log/apache2$SUFFIX
+
+. /etc/ros/setup.sh
+. /var/ros/catkin_ws/devel/setup.sh
+
+export ROS_PYTHON_PATH=${ROS_ROOT}/core/roslib/src/
+export ROS_VAR_DIR=/var/ros/www
 ```
