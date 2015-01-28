@@ -60,6 +60,8 @@ You will need to create a secrets.py file in the same folder as main.py. secrets
 
 You can obtain a copy of secrets.py from Justin.
 
+In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It will become the title of the web page and will be shown throughout.
+
 ## Running
 First, add the catkin workspace that contains all your apps to your ROS package path, if it isn't there already:
 ```
