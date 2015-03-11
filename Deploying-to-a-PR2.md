@@ -23,7 +23,7 @@ Note: I'm not sure if this is exactly right.
     ServerAdmin {Someone's email}
     ServerName {The site's host}
 
-    WSGIDaemonProcess rws user={A special user for RWS} group={A special group for RWS} threads=5
+    WSGIDaemonProcess rws threads=5
     WSGIScriptAlias / /var/www/rws/rws.wsgi
 
     <Directory /var/www/rws>
