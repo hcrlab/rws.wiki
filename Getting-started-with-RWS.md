@@ -1,7 +1,7 @@
 ## Get the code
 RWS runs on Python 2.7. It's recommended that you use ROS Hydro.
 
-```
+```bash
 cd ~/catkin_ws/src
 git clone git@github.com:hcrlab/rws.git
 ```
@@ -10,22 +10,22 @@ Ask Justin for a copy of secrets.py, or make your own secrets.py (described belo
 
 ## Install requirements
 Install libffi, which is needed for the Python requirements.
-```
+```bash
 sudo apt-get install libffi-dev
 ```
 
 Install the required Python packages.
-```
+```bash
 sudo pip install -r requirements.txt
 ```
 
 Finally, install [rosbridge_server](http://wiki.ros.org/rosbridge_server) if you don't already have it.
-```
+```bash
 sudo apt-get install ros-hydro-rosbridge-suite
 ```
 
 Building the frontend requires Node, Grunt, Yeoman, and the Polymer generator:
-```
+```bash
 cd frontend
 npm install -g yo bower grunt-cli gulp generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
 bower install && npm install # Install packages.
@@ -39,7 +39,7 @@ Modify gitkit-server-config.json to specify the location of the P12 file. Then, 
 
 ## Set up an app
 RWS looks in a particular catkin_ws folder for apps. The location of this folder can be specified in secrets.py (described below), but you will need to create it first. For example:
-```
+```bash
 mkdir -p ~/rws/catkin_ws/src
 cd ~/rws/catkin_ws/src
 catkin_init_workspace
@@ -48,7 +48,7 @@ catkin_make
 ```
 
 A sample app you can put in the catkin workspace is [Say something](https://github.com/hcrlab/say_something).
-```
+```bash
 cd ~/rws/catkin_ws/src
 git clone git@github.com:hcrlab/say_something.git
 cd ..
@@ -72,7 +72,7 @@ In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It wi
 
 ## Running
 First, add the catkin workspace that contains all your apps to your ROS package path, if it isn't there already:
-```
+```bash
 export ROS_PACKAGE_PATH=/dir/to/rws/catkin_ws:$ROS_PACKAGE_PATH
 ```
 Do this before you running RWS, or just add it to your .bashrc for convenience.
