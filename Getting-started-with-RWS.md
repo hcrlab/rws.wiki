@@ -24,6 +24,14 @@ Finally, install [rosbridge_server](http://wiki.ros.org/rosbridge_server) if you
 sudo apt-get install ros-hydro-rosbridge-suite
 ```
 
+Building the frontend requires Node, Grunt, Yeoman, and the Polymer generator:
+```
+cd frontend
+npm install -g yo bower grunt-cli gulp generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
+bower install && npm install # Install packages.
+grunt # Build the frontend.
+```
+
 ## Set up user authentication
 For user authentication, you will need a private key and config file that works with the [Google Identity Toolkit](https://developers.google.com/identity-toolkit/quickstart/python). You can obtain a copy of one by asking Justin. Or, you can follow their [quickstart guide](https://developers.google.com/identity-toolkit/quickstart/python) and generate your own. Put these files in a location readable by Flask, which you will specify in a secrets.py file. You will also generate a P12 file, which can also be saved anywhere.
 
@@ -69,6 +77,6 @@ export ROS_PACKAGE_PATH=/dir/to/rws/catkin_ws:$ROS_PACKAGE_PATH
 ```
 Do this before you running RWS, or just add it to your .bashrc for convenience.
 
-Run `roslaunch rws rws.launch`.
+Run `python main.py`.
 
 Visit your site at localhost:5000.
