@@ -27,15 +27,15 @@ sudo apt-get install ros-hydro-rosbridge-suite
 Building the frontend requires Node, Grunt, Yeoman, and the Polymer generator:
 ```bash
 cd frontend
-npm install -g yo bower grunt-cli gulp generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
+npm install -g yo bower grunt-cli generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
 bower install && npm install # Install packages.
 grunt # Build the frontend.
 ```
 
 ## Set up user authentication
-For user authentication, you will need a private key and config file that works with the [Google Identity Toolkit](https://developers.google.com/identity-toolkit/quickstart/python). You can obtain a copy of one by asking Justin. Or, you can follow their [quickstart guide](https://developers.google.com/identity-toolkit/quickstart/python) and generate your own. Put these files in a location readable by Flask, which you will specify in a secrets.py file. You will also generate a P12 file, which can also be saved anywhere.
+For user authentication, you will need a private key and config file that works with the [Google Identity Toolkit](https://developers.google.com/identity-toolkit/quickstart/python). You can obtain a copy of one by asking Justin. Or, you can follow their [quickstart guide](https://developers.google.com/identity-toolkit/quickstart/python) and generate your own.
 
-Modify gitkit-server-config.json to specify the location of the P12 file. Then, modify secrets.py to specify the location of gitkit-server-config.json. 
+Once you have these files (gitkit-server-config.json and a P12 file), put them in the `resources/gitkit` folder.
 
 ## Set up an app
 RWS looks in a particular catkin_ws folder for apps. The location of this folder can be specified in secrets.py (described below), but you will need to create it first. For example:
