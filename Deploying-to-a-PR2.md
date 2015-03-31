@@ -13,7 +13,7 @@ The rest of this document is more or less following the instructions for [deploy
 ```python
 import sys
 sys.path.insert(0, '/var/ros/rws/src')
-from main import app as application
+from production_server import app as application
 ```
 
 ## /etc/apache2/sites-enabled/rws
