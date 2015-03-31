@@ -66,9 +66,9 @@ You will need to create a secrets.py file in the same folder as main.py. secrets
 * CATKIN_WS: The path to a catkin workspace you'd like to search for apps. For example, `/home/rosie/rws/catkin_ws`
 * WEBSOCKET_URL: The websocket URL for rosbridge (`ws://localhost:9090`)
 
-You can obtain a copy of secrets.py from Justin.
+You can obtain a copy of secrets.py from Justin. Otherwise, see example_secrets.py for an example of what secrets.py should look like.
 
-In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It will become the title of the web page and will be shown throughout.
+In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It will become the title of the web page and will be shown throughout. `ACTIVE_USER_FILE` is a PR2-specific location which shouldn't need to be changed if you are on a PR2.
 
 ## Running
 First, add the catkin workspace that contains all your apps to your ROS package path, if it isn't there already:
@@ -77,6 +77,9 @@ export ROS_PACKAGE_PATH=/dir/to/rws/catkin_ws:$ROS_PACKAGE_PATH
 ```
 Do this before you running RWS, or just add it to your .bashrc for convenience.
 
-Run `python main.py`.
+Run `python development_server.py`.
 
 Visit your site at localhost:5000.
+
+## Testing
+Run unit tests with `python -m unittest discover` inside of the rws/src directory.
