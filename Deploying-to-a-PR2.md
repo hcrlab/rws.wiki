@@ -7,6 +7,13 @@ The rest of this document is more or less following the instructions for [deploy
 3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
 4. Create a file /etc/apache2/sites-enabled/rws, with contents shown below.
 5. Edit /etc/apache2/envvars, with contents shown below.
+6. Initialize the www-data account (which Apache runs as) with ROS stuff:
+   ```bash
+   sudo mkdir /var/www/.ros
+   sudo chown www-data:www-data /var/www/.ros
+   sudo su www-data
+   rosdep update
+   ```
 6. Restart apache: `sudo apache2ctl restart`
 
 ## /var/www/rws/rws.wsgi
