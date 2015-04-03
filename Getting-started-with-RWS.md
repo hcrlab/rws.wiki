@@ -71,9 +71,9 @@ You can obtain a copy of secrets.py from Justin. Otherwise, see example_secrets.
 In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It will become the title of the web page and will be shown throughout. `ACTIVE_USER_FILE` is a PR2-specific location which shouldn't need to be changed if you are on a PR2.
 
 ## Running
-First, add the catkin workspace that contains all your apps to your ROS package path, if it isn't there already:
+First, source the catkin workspace that contains all your apps:
 ```bash
-export ROS_PACKAGE_PATH=/dir/to/rws/catkin_ws:$ROS_PACKAGE_PATH
+source /dir/to/rws/catkin_ws/devel/setup.bash
 ```
 Do this before you running RWS, or just add it to your .bashrc for convenience.
 
