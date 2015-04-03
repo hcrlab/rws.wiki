@@ -1,20 +1,14 @@
 Put the deployment version of the site in /var/ros/rws and configure it appropriately with secrets.py, gitkit, etc.
 
-The rest of this document is more or less following the instructions for [deploying Flasking using mod_wsgi (Apache)](http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/). Apache is already set up and running as a service on the PR2.
+The rest of this document is more or less following the instructions for [deploying Flask using mod_wsgi (Apache)](http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/). Apache is already set up and running as a service on the PR2.
 
 1. Install mod_wsgi: `sudo apt-get install libapache2-mod-wsgi`
 2. Create a file /var/www/rws/rws.wsgi, with contents shown below.
 3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
 4. Create a file /etc/apache2/sites-enabled/rws, with contents shown below.
 5. Edit /etc/apache2/envvars, with contents shown below.
-6. Initialize the www-data account (which Apache runs as) with ROS stuff:
-   ```bash
-   sudo mkdir /var/www/.ros
-   sudo chown www-data:www-data /var/www/.ros
-   sudo su www-data
-   rosdep update
-   ```
-6. Restart apache: `sudo apache2ctl restart`
+6. Initialize the rws account (which Apache runs as) with ROS stuff
+7. Restart apache: `sudo apache2ctl restart`
 
 ## /var/www/rws/rws.wsgi
 ```python
@@ -30,7 +24,7 @@ Note: I'm not sure if this is exactly right.
     ServerAdmin {Someone's email}
     ServerName {The site's host}
 
-    WSGIDaemonProcess rws threads=5
+    WSGIDaemonProcess rws user=rws threads=5
     WSGIScriptAlias / /var/www/rws/rws.wsgi
 
     <Directory /var/www/rws>
@@ -81,3 +75,9 @@ export APACHE_LOG_DIR=/var/log/apache2$SUFFIX
 export ROS_PYTHON_PATH=${ROS_ROOT}/core/roslib/src/
 export ROS_VAR_DIR=/var/ros/www
 ```
+
+## Setting up the rws account
+1. Create the user with `sudo adduser rws`
+2. Set up SSH keys when prompted.
+3. Run `rosdep update`
+4. Add lines to .bashrc according to the [PR2 guide](https://github.com/hcrlab/wiki/blob/master/development_environment_setup/pr2.md)
