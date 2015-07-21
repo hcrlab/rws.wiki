@@ -16,6 +16,7 @@ sudo apt-get install libffi-dev
 
 Install the required Python packages.
 ```bash
+cd rws
 sudo pip install -r requirements.txt
 ```
 
