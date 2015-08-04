@@ -60,14 +60,14 @@ Refer to the repo for the app you're installing for further installation instruc
 
 ## Configuration
 You will need to create a secrets.py file in the same folder as main.py. secrets.py is kept out of this repository, and it may change. Currently, it must be a file that defines the following constants:
-* SERVER_ORIGIN: The protocol, server, and port of the server. For example, `'http://pr2.university.edu:5000'`
+* SERVER_ORIGIN: The protocol, server, and port of the server. For example, `'pr2.university.edu:5000'` or `'localhost:5000'`
+* HOST_NAME: The hostname from SERVER_ORIGIN. For example, `'pr2.university.edu'` or `'localhost'`.
 * GITKIT_SERVER_CONFIG_PATH: Location on the file system where your gitkit-server-config.json is. For example, `/home/rosie/gitkit/gitkit-server-config.json`
 * BROWSER_API_KEY: The browser API key from the Google Identity Toolkit instructions (`'AIza...'`)
 * ALLOWED_USERS: A list of email addresses of allowed users. As part of the Google Identity Toolkit, you can set up GMail, Yahoo, Facebook, etc. For example, `['user1@gmail.com', 'user2@university.edu']`
 * CATKIN_WS: The path to a catkin workspace you'd like to search for apps. For example, `/home/rosie/rws/catkin_ws`
-* WEBSOCKET_URL: The websocket URL for rosbridge (`ws://localhost:9090`)
 
-You can obtain a copy of secrets.py from Justin. Otherwise, see example_secrets.py for an example of what secrets.py should look like.
+You can obtain a copy of secrets.py from Justin. Otherwise, see [example_secrets.py](https://github.com/hcrlab/rws/blob/master/src/example_secrets.py) for an example of what secrets.py should look like.
 
 In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It will become the title of the web page and will be shown throughout. `ACTIVE_USER_FILE` is a PR2-specific location which shouldn't need to be changed if you are on a PR2.
 
