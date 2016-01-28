@@ -5,7 +5,8 @@ The rest of this document is more or less following the instructions for [deploy
 1. Install mod_wsgi: `sudo apt-get install libapache2-mod-wsgi`
 2. Create a file /var/www/rws/rws.wsgi, with contents shown below.
 3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
-4. Create a file /etc/apache2/sites-enabled/rws, with contents shown below.
+4. Create a file /etc/apache2/sites-available/rws, with contents shown below.
+5. Run `sudo a2ensite rws`
 5. Edit /etc/apache2/envvars, with contents shown below.
 6. Initialize the rws account (which Apache runs as) with ROS stuff
 7. Restart apache: `sudo apache2ctl restart`
@@ -18,19 +19,18 @@ from production_server import app as application
 ```
 
 ## /etc/apache2/sites-enabled/rws
-Note: I'm not sure if this is exactly right.
 ```ApacheConf
+WSGIPythonPath /var/ros/rws_catkin_ws/devel/lib/python2.7/dist-packages:/opt/ros/hydro/lib/python2.7/dist-packages # This may be needed for import rosnode to work.
 <VirtualHost *:80>
-    ServerAdmin {Someone's email}
-    ServerName {The site's host}
+    ServerAdmin admin@university.edu
+    ServerName robot.university.edu
+    ServerAlias robot
 
-    WSGIDaemonProcess rws user=rws threads=5
     WSGIScriptAlias / /var/www/rws/rws.wsgi
 
-    <Directory /var/www/rws>
-        WSGIProcessGroup rws
-        WSGIApplicationGroup %{GLOBAL}
-        Order deny,allow
+    DocumentRoot /var/ros/rws/frontend/dist
+    <Directory /var/ros/rws/frontend/dist>
+        Order allow,deny
         Allow from all
     </Directory>
 
@@ -73,6 +73,7 @@ export APACHE_LOG_DIR=/var/log/apache2$SUFFIX
 . /var/ros/catkin_ws/devel/setup.sh
 
 export ROS_PYTHON_PATH=${ROS_ROOT}/core/roslib/src/
+export PYTHON_PATH=$PYTHON_PATH:/opt/ros/hydro/lib/python2.7/dist-packages # This may be needed for "import rosnode" to work
 export ROS_VAR_DIR=/var/ros/www
 ```
 
