@@ -17,7 +17,7 @@ sudo apt-get install libffi-dev
 Install the required Python packages.
 ```bash
 cd rws
-sudo pip install -r requirements.txt
+sudo pip install -r requirements.txt --upgrade
 ```
 
 Finally, install [rosbridge_server](http://wiki.ros.org/rosbridge_server) if you don't already have it.
@@ -25,18 +25,13 @@ Finally, install [rosbridge_server](http://wiki.ros.org/rosbridge_server) if you
 sudo apt-get install ros-hydro-rosbridge-suite
 ```
 
-Building the frontend requires Node, Grunt, Yeoman, and the Polymer generator:
+Building the frontend requires Node, Gulp, Yeoman, and the Polymer generator:
 ```bash
 cd frontend
 npm install -g yo bower grunt-cli generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
 bower install && npm install # Install packages.
-grunt # Build the frontend.
+gulp # Build the frontend.
 ```
-
-## Set up user authentication
-For user authentication, you will need a private key and config file that works with the [Google Identity Toolkit](https://developers.google.com/identity-toolkit/quickstart/python). You can obtain a copy of one by asking Justin. Or, you can follow their [quickstart guide](https://developers.google.com/identity-toolkit/quickstart/python) and generate your own.
-
-Once you have these files (gitkit-server-config.json and a P12 file), put them in the `resources/gitkit` folder.
 
 ## Set up an app
 RWS looks in a particular catkin_ws folder for apps. The location of this folder can be specified in secrets.py (described below), but you will need to create it first. For example:
@@ -58,18 +53,19 @@ catkin_make
 
 Refer to the repo for the app you're installing for further installation instructions.
 
+## Set up user authentication
+RWS uses Google Sign-in for user authentication.
+Follow the guide in [Creating a Google Developers Console project and client ID](https://developers.google.com/identity/sign-in/web/devconsole-project) to get a client ID and to configure your sign-in URLs.
+If you are a member of the HCR lab, contact Justin about using the lab's existing client ID for your RWS installation.
+
 ## Configuration
 You will need to create a secrets.py file in the same folder as main.py. secrets.py is kept out of this repository, and it may change. Currently, it must be a file that defines the following constants:
-* SERVER_ORIGIN: The protocol, server, and port of the server. For example, `'pr2.university.edu:5000'` or `'localhost:5000'`
-* HOST_NAME: The hostname from SERVER_ORIGIN. For example, `'pr2.university.edu'` or `'localhost'`.
-* GITKIT_SERVER_CONFIG_PATH: Location on the file system where your gitkit-server-config.json is. For example, `/home/rosie/gitkit/gitkit-server-config.json`
-* BROWSER_API_KEY: The browser API key from the Google Identity Toolkit instructions (`'AIza...'`)
-* ALLOWED_USERS: A list of email addresses of allowed users. As part of the Google Identity Toolkit, you can set up GMail, Yahoo, Facebook, etc. For example, `['user1@gmail.com', 'user2@university.edu']`
+* DEV_FRONTEND_ORIGIN: The protocol, server, and port of the frontend server during development. This is typically `'localhost:5000'` when serving with `gulp serve`. The backend server is configured to serve on port 5001 in development mode, which means the AJAX requests from the frontend to the backend are cross-origin. The webserver needs to know where the frontend is being served from so that it can accept these cross-origin requests. In production, the frontend and backend are served by the same server, so this value is not used in production.
+* GOOGLE_CLIENT_ID: The Google Client ID for your app (see the above paragraph on setting up user authentication)
 * CATKIN_WS: The path to a catkin workspace you'd like to search for apps. For example, `/home/rosie/rws/catkin_ws`
+* BRINGUP_FILE: Path on the filesystem to a launch file that will bring up the robot. For the PR2, this might be `/etc/ros/robot.launch`, but, while developing, you will want to specify your own bringup file to start a simulated robot.
 
 You can obtain a copy of secrets.py from Justin. Otherwise, see [example_secrets.py](https://github.com/hcrlab/rws/blob/master/src/example_secrets.py) for an example of what secrets.py should look like.
-
-In config.py, edit the `ROBOT_NAME` variable to be the name of your robot. It will become the title of the web page and will be shown throughout. `ACTIVE_USER_FILE` is a PR2-specific location which shouldn't need to be changed if you are on a PR2.
 
 ## Running
 First, source the catkin workspace that contains all your apps:
@@ -81,6 +77,3 @@ Do this before you running RWS, or just add it to your .bashrc for convenience.
 Run `python development_server.py`.
 
 Visit your site at localhost:5000.
-
-## Testing
-Run unit tests with `python -m unittest discover` inside of the rws/src directory.
