@@ -37,12 +37,19 @@ This prevents your nodes from having a name conflict with another app's nodes, w
 
 You can put any kind of static files in the www/ directory. When a user clicks on your app's name on the website, RWS will inject your index.html into an iframe on the page, and serve any other files in www/ statically.
 
-The webserver has an endpoint, `/get_websocket_url`, which you can use to get the websocket URL in your Javascript without hard-coding it. For example, if you're using jQuery, you can get the websocket URL with a GET request:
+The websocket URL for the robot is:
 ```js
-$.get('/get_websocket_url', function(data, status) {
-  var ws_url = data;
-  ...
-});
+var websocketUrl = (function() {
+  var hostname = window.location.hostname;
+  var protocol = 'ws:';
+  if (window.location.protocol == 'https:') {
+    protocol = 'wss:'
+  }
+  return protocol + '//' + hostname + ':9090';
+})();
 ```
 
+So if RWS is accessed via `http://robot.university.edu/`, then the websocket URL is `ws://robot.university.edu:9090`.
+
 You can develop your app locally by running your app.launch, launching rosbridge_webserver, and visiting your index.html. When you want to install it on the robot, just copy it to the catkin_ws on the robot that RWS is monitoring and build your package.
+You will need to restart the web server with `sudo service apache2 reload`
