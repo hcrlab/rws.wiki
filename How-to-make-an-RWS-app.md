@@ -53,3 +53,12 @@ So if RWS is accessed via `http://robot.university.edu/`, then the websocket URL
 
 You can develop your app locally by running your app.launch, launching rosbridge_webserver, and visiting your index.html. When you want to install it on the robot, just copy it to the catkin_ws on the robot that RWS is monitoring and build your package.
 You will need to restart the web server with `sudo service apache2 reload`
+
+## Recommended style
+For consistency with other RWS apps, we recommend the following style:
+- The app should have a height of 100%
+- The app should have a 16px padding
+- The background color should be `#fafafa`
+
+These are just guidelines.
+You should choose a style that makes the most sense for your app.
