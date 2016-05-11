@@ -42,8 +42,8 @@ The websocket URL for the robot is:
 var websocketUrl = (function() {
   var hostname = window.location.hostname;
   var protocol = 'ws:';
-  if (window.location.protocol == 'https:') {
-    protocol = 'wss:'
+  if (window.location.protocol === 'https:') {
+    protocol = 'wss:';
   }
   return protocol + '//' + hostname + ':9090';
 })();
