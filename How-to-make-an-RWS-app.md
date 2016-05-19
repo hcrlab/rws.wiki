@@ -57,8 +57,8 @@ You will need to restart the web server with `sudo service apache2 reload`
 ## Recommended style
 For consistency with other RWS apps, we recommend the following style:
 - The app should have a height of 100%
-- The app should have a 16px padding
 - The background color should be `#fafafa`
+- RWS will display the app name in the top bar, so you don't need to state your app's name in your index.html
 
 These are just guidelines.
 You should choose a style that makes the most sense for your app.
