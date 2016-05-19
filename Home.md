@@ -2,7 +2,7 @@
 
 A web server that runs on a robot running ROS. It provides a platform for people to deploy web apps using [Robot web tools](http://robotwebtools.org/).
 
-![Screenshot of robot web server home page.](https://raw.githubusercontent.com/hcrlab/rws/master/docs/images/rws_home.png)
+![rviz](https://cloud.githubusercontent.com/assets/1175286/15383201/1c37bb6e-1d46-11e6-8f33-bc6967ea2d6e.png)
 
 ## Introduction
 RWS is implemented as a Flask website hosted on your robot. Once you log in, you can select from a number of apps to run. An app is a ROS catkin package that has the following:
