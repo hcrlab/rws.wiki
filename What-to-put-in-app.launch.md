@@ -27,3 +27,24 @@ An example of this might be `pr2_pbd`.
 For example, the PbD app would launch the PbD backend.
 Then, before using CodeIt! users would remember to run PbD first.
 As a result, CodeIt programs could use the PbD backend without having to launch it, and the PbD backend wouldn't need to be in the robot's launch file, either.
+
+We use a combination of solutions for the UW's robot.
+
+## What NOT to put in app.launch
+
+### Already in pr2_bringup (robot start)
+- `sound_play`
+- `robot_pose_ekf`
+
+### Common dependencies that are promoted to RWS's common launch file
+- `freenect_launch` (Kinect)
+- `tuck_arms_action`
+- `mongo_msg_db`
+- `ros_web_video` (`web_video_server` is technically the newer version but `ros_web_video` is needed for visualizing Kinect data on the web)
+- `rosbridge_websocket`
+- MoveIt!
+
+### Remembering extra steps
+- Since `pr2_pbd` is under active development, we don't include it in the RWS bringup file.
+  Instead, it runs as a dependency of `rws_pr2_pbd`, but not as a dependency of `code_it`.
+  As a result, if you want to run PbD actions using CodeIt!, you must remember to visit the PbD app first.
