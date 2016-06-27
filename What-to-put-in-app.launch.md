@@ -41,7 +41,8 @@ We use a combination of solutions for the UW's robot.
 - `tuck_arms_action`
 - `mongo_msg_db`
 - `ros_web_video` (`web_video_server` is technically the newer version but `ros_web_video` is needed for visualizing Kinect data on the web)
-- `rosbridge_websocket`
+- `rosbridge_websocket` (This is actually embedded in RWS itself currently)
+- `tf2_web_republisher`
 - MoveIt!
 
 ### Remembering extra steps
