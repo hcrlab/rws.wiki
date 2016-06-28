@@ -23,18 +23,8 @@ touch www/index.html
 
 When someone visits your app, and your app isn't already running, RWS will use your launch file by simply running `roslaunch app.launch`. So, your app.launch should include everything that is needed for your app to work, except for the things you expect to already be running on the robot (rosbridge is one of these, see the "Running" instructions below).
 
-Your app.launch should push all nodes you need into a namespace named after your app, like so:
-```xml
-<launch>
-  <group ns="say_something">
-    <node name="sound_play_tts" pkg="say_something" type="tts_node.py" />
-    <node name="sound_play_node" pkg="sound_play" type="soundplay_node.py" />
-  </group>
-</launch>
-```
-
-This prevents your nodes from having a name conflict with another app's nodes, which causes the nodes to shut down.
-See [What to put in app.launch](https://github.com/hcrlab/rws/wiki/What-to-put-in-app.launch) for more advice.
+Your app.launch should avoid collisions with dependencies used by other apps.
+See [What to put in app.launch](https://github.com/hcrlab/rws/wiki/What-to-put-in-app.launch) for advice on how to avoid collisions and what not to put in app.launch.
 
 You can put any kind of static files in the www/ directory. When a user clicks on your app's name on the website, RWS will inject your index.html into an iframe on the page, and serve any other files in www/ statically.
 
