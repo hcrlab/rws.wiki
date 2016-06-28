@@ -34,6 +34,7 @@ Your app.launch should push all nodes you need into a namespace named after your
 ```
 
 This prevents your nodes from having a name conflict with another app's nodes, which causes the nodes to shut down.
+See [What to put in app.launch](https://github.com/hcrlab/rws/wiki/What-to-put-in-app.launch) for more advice.
 
 You can put any kind of static files in the www/ directory. When a user clicks on your app's name on the website, RWS will inject your index.html into an iframe on the page, and serve any other files in www/ statically.
 
