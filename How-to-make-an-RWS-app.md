@@ -23,6 +23,9 @@ touch www/index.html
 
 When someone visits your app, and your app isn't already running, RWS will use your launch file by simply running `roslaunch app.launch`. So, your app.launch should include everything that is needed for your app to work, except for the things you expect to already be running on the robot (rosbridge is one of these, see the "Running" instructions below).
 
+Depending on the contents of your robot's bringup files, you can assume some dependencies are available.
+For example, the UW PR2 launches the Kinect, MoveIt!, and more.
+See [rws.launch](https://github.com/hcrlab/rws/blob/master/launch/rws.launch).
 Your app.launch should avoid collisions with dependencies used by other apps.
 See [What to put in app.launch](https://github.com/hcrlab/rws/wiki/What-to-put-in-app.launch) for advice on how to avoid collisions and what not to put in app.launch.
 
