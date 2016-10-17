@@ -1,4 +1,4 @@
-Put the deployment version of the site in /var/ros/rws and configure it appropriately with secrets.py, gitkit, etc.
+Put the deployment version of the site in /var/ros/rws and configure it appropriately.
 
 The rest of this document is more or less following the instructions for [deploying Flask using mod_wsgi (Apache)](http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/). Apache is already set up and running as a service on the PR2.
 
@@ -75,6 +75,7 @@ export APACHE_LOG_DIR=/var/log/apache2$SUFFIX
 export ROS_PYTHON_PATH=${ROS_ROOT}/core/roslib/src/
 export PYTHON_PATH=$PYTHON_PATH:/opt/ros/hydro/lib/python2.7/dist-packages # This may be needed for "import rosnode" to work
 export ROS_VAR_DIR=/var/ros/www
+export ROS_ENV_LOADER=/etc/ros/distro/env.sh
 ```
 
 ## Setting up the rws account
