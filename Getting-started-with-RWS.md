@@ -22,7 +22,7 @@ sudo pip install -r requirements.txt --upgrade
 
 Finally, install [rosbridge_server](http://wiki.ros.org/rosbridge_server) if you don't already have it.
 ```bash
-sudo apt-get install ros-hydro-rosbridge-suite
+sudo apt-get install ros-indigo-rosbridge-suite
 ```
 
 Building the frontend requires Node, Gulp, Yeoman, and the Polymer generator:
