@@ -1,5 +1,5 @@
 ## Get the code
-RWS runs on Python 2.7. It's recommended that you use ROS Hydro.
+RWS runs on Python 2.7. It's recommended that you use ROS Indigo.
 
 ```bash
 cd ~/catkin_ws/src
