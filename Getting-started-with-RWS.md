@@ -28,7 +28,7 @@ sudo apt-get install ros-indigo-rosbridge-suite
 Building the frontend requires Node, Gulp, Yeoman, and the Polymer generator:
 ```bash
 cd frontend
-npm install -g yo bower grunt-cli generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
+npm install -g yo bower gulp grunt-cli generator-polymer # Install Bower, Grunt, Yeoman, and the Polymer generator
 bower install && npm install # Install packages.
 gulp # Build the frontend.
 ```
