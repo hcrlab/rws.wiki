@@ -5,7 +5,7 @@ The rest of this document is more or less following the instructions for [deploy
 1. Install mod_wsgi: `sudo apt-get install libapache2-mod-wsgi`
 2. Create a file /var/www/rws/rws.wsgi, with contents shown below.
 3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
-4. Create a file /etc/apache2/sites-available/rws, with contents shown below.
+4. Create a file /etc/apache2/sites-available/rws.conf, with contents shown below.
 5. Run `sudo a2ensite rws`
 5. Edit /etc/apache2/envvars, with contents shown below.
 6. Initialize the rws account (which Apache runs as) with ROS stuff
@@ -18,7 +18,7 @@ sys.path.insert(0, '/var/ros/rws/src')
 from production_server import app as application
 ```
 
-## /etc/apache2/sites-enabled/rws
+## /etc/apache2/sites-enabled/rws.conf
 ```ApacheConf
 <VirtualHost *:80>
     ServerAdmin admin@university.edu
