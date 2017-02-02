@@ -68,13 +68,13 @@ export APACHE_LOCK_DIR=/var/lock/apache2$SUFFIX
 # Only /var/log/apache2 is handled by /etc/logrotate.d/apache2.
 export APACHE_LOG_DIR=/var/log/apache2$SUFFIX
 
-. /etc/ros/setup.sh
-. /var/ros/catkin_ws/devel/setup.sh
+. /opt/ros/indigo/setup.sh
+. /var/ros/rws_catkin_ws/devel/setup.sh
 
 export ROS_PYTHON_PATH=${ROS_ROOT}/core/roslib/src/
-export PYTHON_PATH=$PYTHON_PATH:/opt/ros/hydro/lib/python2.7/dist-packages # This may be needed for "import rosnode" to work
+export PYTHON_PATH=$PYTHON_PATH:/opt/ros/indigo/lib/python2.7/dist-packages # This may be needed for "import rosnode" to work
 export ROS_VAR_DIR=/var/ros/www
-export ROS_ENV_LOADER=/etc/ros/distro/env.sh
+export ROS_ENV_LOADER=/opt/ros/indigo/env.sh
 ```
 
 ## Setting up the rws account
