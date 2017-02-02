@@ -7,6 +7,7 @@ The rest of this document is more or less following the instructions for [deploy
 3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
 4. Create a file /etc/apache2/sites-available/rws.conf, with contents shown below.
 5. Run `sudo a2ensite rws`
+5. You may need to disable the default site with `sudo a2dissite 000-default`
 5. Edit /etc/apache2/envvars, with contents shown below.
 6. Initialize the rws account (which Apache runs as) with ROS stuff
 7. Restart apache: `sudo apache2ctl restart`
