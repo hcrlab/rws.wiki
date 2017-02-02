@@ -20,13 +20,15 @@ from production_server import app as application
 
 ## /etc/apache2/sites-enabled/rws
 ```ApacheConf
-WSGIPythonPath /var/ros/rws_catkin_ws/devel/lib/python2.7/dist-packages:/opt/ros/hydro/lib/python2.7/dist-packages # This may be needed for import rosnode to work.
 <VirtualHost *:80>
     ServerAdmin admin@university.edu
     ServerName robot.university.edu
     ServerAlias robot
 
     WSGIScriptAlias / /var/www/rws/rws.wsgi
+    ErrorLog /var/ros/rws_error.log
+    LogLevel info
+    CustomLog /var/ros/access.log combined
 
     DocumentRoot /var/ros/rws/frontend/dist
     <Directory /var/ros/rws/frontend/dist>
