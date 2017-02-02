@@ -35,9 +35,6 @@ from production_server import app as application
         Order allow,deny
         Allow from all
     </Directory>
-
-    ErrorLog /var/log/apache2/error.log
-    LogLevel warn
 </VirtualHost>
 ```
 
