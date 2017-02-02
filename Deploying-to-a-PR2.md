@@ -2,7 +2,7 @@ Put the deployment version of the site in /var/ros/rws and configure it appropri
 
 The rest of this document is more or less following the instructions for [deploying Flask using mod_wsgi (Apache)](http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/). Apache is already set up and running as a service on the PR2.
 
-1. Install mod_wsgi: `sudo apt-get install libapache2-mod-wsgi`
+1. Install mod_wsgi: `sudo apt-get install libapache2-mod-wsgi` and enable it with `sudo a2enmod wsgi`.
 2. Create a file /var/www/rws/rws.wsgi, with contents shown below.
 3. If /etc/apache2/sites-enabled/ has a file called webui, delete it.
 4. Create a file /etc/apache2/sites-available/rws.conf, with contents shown below.
