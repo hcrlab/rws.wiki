@@ -90,6 +90,48 @@ export ROS_VAR_DIR=/var/ros/www
 export ROS_ENV_LOADER=/opt/ros/indigo/env.sh
 ```
 
+## 3. Create a catkin workspace
+In this document, we assume that the catkin workspace for the RWS will be at `/var/ros/rws_catkin_ws`.
+Create this directory.
+Since this typically requires `sudo`, you should use change ownership and permissions on this directory as appropriate.
+For example:
+```
+sudo mkdir /var/ros/rws_catkin_ws
+sudo chown -R jstn:users /var/ros/rws_catkin_ws
+sudo chmod -R 775 /var/ros/rws_catkin_ws
+```
+
+To initialize the catkin workspace, edit your .bashrc so that it does not source any catkin workspaces other than the system install. For example:
+
+```diff
+source /opt/ros/indigo/setup.bash
++ #source ~/catkin_ws/devel/setup.bash
+- source ~/catkin_ws/devel/setup.bash
+```
+
+Then, initialize the catkin workspace:
+```
+cd /var/ros/rws_catkin_ws
+mkdir src
+catkin init
+```
+
+## 4. (PR2 only) Clone RWS again
+If you are using RWS on a PR2, clone RWS into the catkin workspace you just created:
+
+```
+cd /var/ros/rws_catkin_ws/src
+git clone git@github.com:hcrlab/rws.git
+```
+
+This second copy of RWS doesn't actually do anything, but it contains config files in its `config` and `launch` folders that are useful on the PR2.
+Specifically, the PR2 has an issue where `robot_pose_ekf` may publish a tilted transform between `odom_combined` and `base_footprint`, which can cause MoveIt to incorrectly calculate IK.
+RWS contains a modified copy of the PR2 SRDF from `pr2_moveit_config` which ignores the `odom_combined` transform by eliminating the "virtual" joint connecting `odom_combined` with `base_footprint`.
+
+Using this SRDF fixes the incorrect IK problem.
+However, a consequence of this is that you cannot use MoveIt to plan with the base or to do whole-body planning.
+If your PR2 does not have issues with `robot_pose_ekf`, or if you don't want to use our MoveIt configuration, you can skip this step. 
+
 ## Usage and maintenance
 ### When and how to restart RWS
 If you add/remove apps or update RWS itself, then you need to restart the server:
